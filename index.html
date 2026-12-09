@@ -20,31 +20,31 @@
       color: #ffffff;
     }
 
-    .bg-stage {
+    #bgDiv {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 0;
-      overflow: hidden;
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
       background-color: #060a1f;
-    }
-
-    #bgImg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
     }
 
     .bg-overlay {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 1;
       background: linear-gradient(
         90deg,
-        rgba(6, 10, 28, 0.18) 0%,
-        rgba(10, 14, 38, 0.36) 55%,
-        rgba(5, 8, 24, 0.58) 100%
+        rgba(6, 10, 28, 0.14) 0%,
+        rgba(10, 14, 38, 0.30) 55%,
+        rgba(5, 8, 24, 0.52) 100%
       );
       pointer-events: none;
     }
@@ -65,15 +65,11 @@
       max-height: 84vh;
       display: flex;
       flex-direction: column;
-      background: rgba(14, 20, 46, 0.42);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(190, 215, 255, 0.34);
+      background: rgba(14, 20, 46, 0.62);
+      border: 1px solid rgba(190, 215, 255, 0.36);
       border-radius: 18px;
       padding: 18px 20px;
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
     }
 
     .card-top {
@@ -93,9 +89,8 @@
       font-size: 14px;
       font-weight: 700;
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
     .fw-tag {
@@ -104,8 +99,8 @@
       padding: 4px 10px;
       border-radius: 999px;
       color: #dceaff;
-      background: rgba(8, 13, 32, 0.52);
-      border: 1px solid rgba(175, 205, 255, 0.24);
+      background: rgba(8, 13, 32, 0.65);
+      border: 1px solid rgba(175, 205, 255, 0.26);
     }
 
     .spectrum-bar {
@@ -123,9 +118,7 @@
         #b84dff 100%
       );
       border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow:
-        0 0 18px rgba(46, 229, 157, 0.22),
-        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 14px rgba(46, 229, 157, 0.2);
     }
 
     .log-panel {
@@ -134,8 +127,8 @@
       min-height: 150px;
       max-height: 42vh;
       overflow-y: auto;
-      background: rgba(7, 11, 26, 0.58);
-      border: 1px solid rgba(185, 210, 255, 0.22);
+      background: rgba(7, 11, 26, 0.72);
+      border: 1px solid rgba(185, 210, 255, 0.24);
       border-radius: 12px;
       padding: 12px 14px;
       direction: ltr;
@@ -153,9 +146,7 @@
   </style>
 </head>
 <body>
-  <div class="bg-stage">
-    <img id="bgImg" src="assets/bg.jpg" alt="" />
-  </div>
+  <div id="bgDiv"></div>
   <div class="bg-overlay"></div>
 
   <main class="main-wrap">
@@ -186,6 +177,7 @@
       ];
 
       const bgKey = "joker_ps4_bg_seq";
+      const jbDoneKey = "joker_ps4_already_jb";
       let bgIdx = 0;
 
       try {
@@ -201,12 +193,9 @@
         bgIdx = 0;
       }
 
-      const bgImg = document.getElementById("bgImg");
-      if (bgImg) {
-        bgImg.src = bgFiles[bgIdx];
-        bgImg.onerror = function () {
-          bgImg.style.display = "none";
-        };
+      const bgDiv = document.getElementById("bgDiv");
+      if (bgDiv) {
+        bgDiv.style.backgroundImage = 'url("' + bgFiles[bgIdx] + '")';
       }
 
       const ua = navigator.userAgent || "";
@@ -237,13 +226,37 @@
       const consoleElement = document.getElementById("console");
       const logPanel = document.getElementById("logPanel");
 
+      function markAlreadyJailbroken() {
+        try {
+          localStorage.setItem(jbDoneKey, "1");
+        } catch (e) {}
+      }
+
+      function isMarkedJailbroken() {
+        try {
+          return localStorage.getItem(jbDoneKey) === "1";
+        } catch (e) {
+          return false;
+        }
+      }
+
       function appendLog(msg, color) {
         if (!consoleElement) return;
+        const text = String(msg || "");
+        if (
+          text.indexOf("Already jailbroken") !== -1 ||
+          text.indexOf("already jailbroken") !== -1 ||
+          text.indexOf("Kernel exploit succeeded") !== -1 ||
+          text.indexOf("GoldHEN") !== -1
+        ) {
+          markAlreadyJailbroken();
+        }
+
         const line = document.createElement("div");
         if (color) {
           line.style.color = color;
         }
-        line.textContent = msg;
+        line.textContent = text;
         consoleElement.appendChild(line);
         if (logPanel) {
           logPanel.scrollTop = logPanel.scrollHeight;
@@ -274,7 +287,7 @@
 
       let retried = false;
       function autoRetry(reason) {
-        if (retried) return;
+        if (retried || isMarkedJailbroken()) return;
         retried = true;
         appendLog("Auto-retry scheduled: " + reason, "#ffe24a");
         setTimeout(function () {
@@ -283,6 +296,7 @@
       }
 
       window.addEventListener("error", function (ev) {
+        if (isMarkedJailbroken()) return;
         const txt = (ev && ev.message) ? ev.message : "Runtime error";
         if (txt.indexOf("HEN") !== -1 || txt.indexOf("Memory") !== -1 || txt.indexOf("Script") !== -1) {
           autoRetry(txt);
@@ -290,6 +304,11 @@
       });
 
       async function runInlineExploit() {
+        if (isMarkedJailbroken()) {
+          appendLog("Already jailbroken — GoldHEN is already active.", "#2ee59d");
+          return;
+        }
+
         try {
           if (typeof updateJbStats === "function") {
             try { updateJbStats(1, 0); } catch (e) {}
@@ -308,6 +327,7 @@
             await getScript("./src/badhoist/672kexploit.js");
             const res = KernelExploit672();
             if (res === 0 || res === 91 || res === 179) {
+              markAlreadyJailbroken();
               getPayload672(sessionStorage.getItem("payload_path") || defaultPayloadPath);
               if (typeof jailbreakSuccess === "function") jailbreakSuccess(fwVersion);
             } else {
