@@ -1,0 +1,20 @@
+EMX TWEAKS PS4 11.00 HOST
+=========================
+
+1. Extract the complete ZIP on a Windows PC.
+2. Double-click START-EMX-HOST.cmd.
+3. Leave the command window open.
+4. On the PS4 browser, enter the URL printed in that window.
+5. The EMX logo is the main launch button.
+6. Select GoldHEN and use CSSFontFace + Lapse when asked.
+7. Once GoldHEN loads, NanoDNS can autoload as configured earlier.
+
+The PC and PS4 must be connected to the same local network.
+
+Credits and license:
+This is an EMX-branded presentation of the AGPL-licensed PSFree Enhanced
+project. CSSFontFace, Lapse, GoldHEN, and other included components remain
+credited to their original developers. See LICENSE and README.md.
+
+Use only with a console you own. Keep the original working exploit URL as a
+fallback until this customized build has been tested repeatedly on your PS4.

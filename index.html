@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" manifest="PSFree.appcache">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>بهترین ها برای ایرانی | JoKer Muji</title>
+  <meta name="description" content="بهترین ها برای ایرانی - هاست جیلبریک PS4 توسط JoKer Muji">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./includes/style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #ffffff;
+      background-color: #0d091d !important;
+      background-image:
+        linear-gradient(135deg, rgba(16, 10, 34, 0.52), rgba(10, 22, 48, 0.58)),
+        url("./assets/bg.jpg") !important;
+      background-position: center center !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 82%, rgba(168, 85, 247, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .joker-stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-end;
+    }
+
+    .glass-box {
+      width: 100%;
+      max-width: 470px;
+      padding: 22px 24px;
+      border-radius: 22px;
+      background: rgba(18, 15, 36, 0.56);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      box-shadow:
+        0 0 24px rgba(168, 85, 247, 0.35),
+        0 0 42px rgba(56, 189, 248, 0.18),
+        inset 0 0 18px rgba(255, 255, 255, 0.06);
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #f5d0fe;
+      text-shadow:
+        0 0 10px rgba(192, 132, 252, 0.85),
+        0 0 22px rgba(56, 189, 248, 0.55);
+    }
+
+    .joker-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+      white-space: nowrap;
+    }
+
+    .status-line {
+      margin: 6px 0;
+      font-size: 13px;
+      color: #7dd3fc;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+    }
+
+    .status {
+      margin: 4px 0 14px;
+      font-size: 12px;
+      color: #e9d5ff;
+      opacity: 0.9;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #kernel-options {
+      display: none;
+    }
+
+    #jeilbrek {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      color: #090614;
+      background: linear-gradient(90deg, #c084fc 0%, #38bdf8 55%, #facc15 100%);
+      box-shadow:
+        0 0 18px rgba(192, 132, 252, 0.65),
+        0 0 28px rgba(56, 189, 248, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    #jeilbrek:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 24px rgba(192, 132, 252, 0.85),
+        0 0 36px rgba(250, 204, 21, 0.45);
+    }
+
+    .auto-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #f3e8ff;
+      cursor: pointer;
+    }
+
+    .auto-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    #console {
+      margin: 14px 0 0;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(7, 9, 20, 0.72);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      color: #fde047;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+    }
+
+    #emx-toast {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(18, 15, 36, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+      color: #f8fafc;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #emx-toast strong {
+      color: #c084fc;
+    }
+  </style>
+</head>
+<body>
+  <div class="joker-stage">
+    <main class="glass-box">
+      <header class="brand-top">
+        <h1 class="brand-title">بهترین ها برای ایرانی</h1>
+        <span class="joker-badge">JoKer Muji</span>
+      </header>
+
+      <h3 id="UA" class="status-line">Running on:</h3>
+      <p id="cache-status" class="status">در حال بررسی کش آفلاین...</p>
+
+      <section class="controls" aria-label="Exploit controls">
+        <form id="kernel-options" aria-hidden="true">
+          <input type="radio" name="kernel" id="lapse-exploit" value="lapse" checked>
+          <label for="lapse-exploit">Lapse</label>
+          <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
+          <label for="netctrl-exploit">NetCtrl</label>
+        </form>
+
+        <button id="jeilbrek" type="button">اجرای جیلبریک</button>
+
+        <label class="auto-option" for="autoJbInput">
+          <input id="autoJbInput" type="checkbox">
+          <span id="autoJbLabel">تلاش خودکار</span>
+        </label>
+      </section>
+
+      <pre id="console">آماده است. دکمه اجرای جیلبریک را بزنید.</pre>
+    </main>
+  </div>
+
+  <div id="emx-toast" role="status" aria-live="polite">
+    <strong>JoKer Muji</strong>
+    <span id="emx-toast-message">GoldHEN آماده است.</span>
+  </div>
+
+  <script src="./src/main.js"></script>
+  <script src="./includes/script.js"></script>
+</body>
+</html>
