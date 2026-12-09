@@ -1,0 +1,153 @@
+body {
+    background: #070509;
+    color: #dddddd;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    color: #c94cff;
+    font-size: 30px;
+    letter-spacing: 0.16em;
+    margin: 0 0 5px 0;
+}
+
+h3 {
+    color: #aaaaaa;
+    font-size: 14px;
+    font-weight: normal;
+    margin: 0 0 15px 0;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #333333;
+    margin: 15px auto;
+    width: 90%;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px auto 12px auto;
+}
+
+.brand img {
+    width: 128px;
+    height: 128px;
+    margin-right: 22px;
+}
+
+.brand p {
+    color: #91ff3b;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    margin: 0;
+}
+
+.controls {
+    margin: 18px 0 22px 0;
+}
+
+button {
+    background: #7625bd;
+    color: #ffffff;
+    border: none;
+    padding: 12px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled, button:hover:disabled {
+    background: #392044;
+    cursor: default;
+}
+
+button:hover {
+    background: #8f32da;
+}
+
+#console {
+    width: 86%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    background: #000000;
+    color: #91ff3b;
+    font-size: 14px;
+    padding: 15px;
+    text-align: left;
+    height: 270px;
+    overflow-y: scroll;
+    word-wrap: break-word;
+    border: 1px solid #222222;
+}
+
+#kernel-options {
+    margin-bottom: 1rem;
+}
+
+input[type="radio"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid #555;
+    border-radius: 50%;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+input[type="radio"]:checked {
+    background-color: #91ff3b;
+}
+
+.auto-option {
+    display: block;
+    margin-top: 14px;
+}
+
+.status {
+    color: #c9a4df;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.links {
+    margin: 20px auto 0 auto;
+}
+
+.links a {
+    color: #c94cff;
+    margin: 0 14px;
+}
+
+#emx-toast {
+    position: fixed;
+    left: 50%;
+    top: 28px;
+    width: 560px;
+    max-width: 80%;
+    box-sizing: border-box;
+    padding: 16px 20px;
+    border: 1px solid #91ff3b;
+    background: #120c18;
+    color: #ffffff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+#emx-toast.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#emx-toast strong {
+    color: #91ff3b;
+    margin-right: 12px;
+}
