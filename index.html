@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOKER MUJI | PS4 Host</title>
+  <title>JOKER MUJI | PS4 Auto Host</title>
   <style>
     * {
       box-sizing: border-box;
@@ -131,68 +131,18 @@
       background: rgba(8, 12, 28, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      line-height: 1.7;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.8;
       color: #e6eeff;
     }
 
-    .fw-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .fw-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .fw-btn:hover,
-    .fw-btn:focus {
-      background: rgba(92, 145, 255, 0.34);
-      border-color: rgba(185, 215, 255, 0.7);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .fw-btn.primary {
-      grid-column: span 2;
-      background: linear-gradient(90deg, rgba(52, 120, 246, 0.48), rgba(155, 81, 224, 0.45));
-      border-color: rgba(195, 215, 255, 0.5);
-    }
-
-    .sub-actions {
-      display: flex;
-      gap: 8px;
+    .auto-line {
+      margin-top: 6px;
       font-size: 12px;
-    }
-
-    .sub-link {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      color: #d8e5ff;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .sub-link:hover {
-      background: rgba(255, 255, 255, 0.16);
+      color: #b7d0ff;
+      direction: ltr;
+      text-align: left;
     }
 
     .bottom-bar {
@@ -220,41 +170,28 @@
   <div class="bg-overlay"></div>
 
   <header class="top-bar">
-    <div class="brand-top">JOKER MUJI | هاست چندنسخه‌ای PS4</div>
+    <div class="brand-top">JOKER MUJI | AUTO EXPLOIT HOST</div>
     <div class="status-top" id="fwDetect">FW: DETECTING...</div>
   </header>
 
   <main class="main-wrap">
-    <section class="glass-panel" aria-label="منوی اکسپلویت">
+    <section class="glass-panel" aria-label="اجرای خودکار اکسپلویت">
       <div class="panel-header">
-        <div class="panel-title">Joker Muji — انتخاب نسخه</div>
-        <div class="panel-badge">FW 6.00 – 11.00+</div>
+        <div class="panel-title">Joker Muji — اجرای خودکار</div>
+        <div class="panel-badge">AUTO LOOP</div>
       </div>
 
       <div class="rainbow-bar"></div>
 
       <div class="info-box">
-        <div><strong>وضعیت:</strong> آماده اجرا روی مرورگر PS4 (تمرکز روی 9.60)</div>
-        <div><strong>راهنما:</strong> پیش از اجرای مجدد پس از تغییر فایل‌ها، کش مرورگر را پاک کنید.</div>
-      </div>
-
-      <div class="fw-grid">
-        <a class="fw-btn primary" href="exploit.html">اجرای مستقیم اکسپلویت (FW 9.60 / Auto)</a>
-        <a class="fw-btn" href="exploit.html">Firmware 6.72</a>
-        <a class="fw-btn" href="exploit.html">Firmware 9.00</a>
-        <a class="fw-btn" href="exploit.html">Firmware 9.60</a>
-        <a class="fw-btn" href="exploit.html">Firmware 11.00</a>
-      </div>
-
-      <div class="sub-actions">
-        <a class="sub-link" href="dashboard.html">داشبورد / ابزارها</a>
-        <a class="sub-link" href="exploit.html">بخش پیلودها</a>
+        <div id="autoStatus">در حال اجرای خودکار اکسپلویت... لطفاً صبر کنید.</div>
+        <div class="auto-line" id="retryInfo">TARGET: exploit.html | AUTO-RETRY: ENABLED</div>
       </div>
     </section>
   </main>
 
   <footer class="bottom-bar">
-    <div>⊗ اجرا &nbsp;&nbsp;|&nbsp;&nbsp; ○ بازگشت &nbsp;&nbsp;|&nbsp;&nbsp; □ تمام‌صفحه</div>
+    <div>اجرای خودکار فعال — در صورت خطا یا توقف، تلاش مجدد انجام می‌شود</div>
     <div class="slide-indicator" id="slideIndicator">BG: assets/bg.jpg (1/6)</div>
   </footer>
 
@@ -269,18 +206,18 @@
         "assets/bg5.jpg"
       ];
 
-      const storageKey = "joker_ps4_bg_index";
+      const bgStorageKey = "joker_ps4_bg_index";
       let nextIndex = 0;
 
       try {
-        const saved = localStorage.getItem(storageKey);
+        const saved = localStorage.getItem(bgStorageKey);
         if (saved !== null) {
           const prevIndex = parseInt(saved, 10);
           if (!Number.isNaN(prevIndex)) {
             nextIndex = (prevIndex + 1) % bgFiles.length;
           }
         }
-        localStorage.setItem(storageKey, String(nextIndex));
+        localStorage.setItem(bgStorageKey, String(nextIndex));
       } catch (e) {
         nextIndex = 0;
       }
@@ -302,6 +239,48 @@
       if (fwEl) {
         fwEl.textContent = fwMatch ? `PS4 FW: ${fwMatch[1]}` : "BROWSER READY";
       }
+
+      const targetUrl = "exploit.html";
+      const retryKey = "joker_ps4_retry_count";
+      const statusEl = document.getElementById("autoStatus");
+      const retryEl = document.getElementById("retryInfo");
+
+      let attempt = 1;
+      try {
+        const prevRetry = parseInt(sessionStorage.getItem(retryKey) || "0", 10);
+        attempt = Number.isNaN(prevRetry) ? 1 : prevRetry + 1;
+        sessionStorage.setItem(retryKey, String(attempt));
+      } catch (e) {
+        attempt = 1;
+      }
+
+      function launchExploit() {
+        if (statusEl) {
+          statusEl.textContent = `در حال انتقال خودکار به مرحله اکسپلویت (تلاش ${attempt})...`;
+        }
+        if (retryEl) {
+          retryEl.textContent = `ATTEMPT #${attempt} -> ${targetUrl}`;
+        }
+        window.location.replace(targetUrl);
+      }
+
+      window.addEventListener("error", function () {
+        setTimeout(launchExploit, 2000);
+      });
+
+      window.addEventListener("unhandledrejection", function () {
+        setTimeout(launchExploit, 2000);
+      });
+
+      // انتقال خودکار اولیه پس از کوتاه‌مدت برای نمایش کادر و پس‌زمینه
+      setTimeout(launchExploit, 1500);
+
+      // اگر به هر دلیل در همین صفحه ماند یا برگشت، پس از چند ثانیه دوباره تلاش کند
+      setTimeout(function () {
+        if (window.location.pathname.indexOf("exploit.html") === -1) {
+          launchExploit();
+        }
+      }, 6000);
     })();
   </script>
 </body>
