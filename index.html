@@ -34,7 +34,7 @@
       .overlay {
         position: fixed;
         inset: 0;
-        background: linear-gradient(90deg, rgba(7, 11, 20, 0.12) 0%, rgba(7, 11, 20, 0.52) 100%);
+        background: linear-gradient(90deg, rgba(7, 11, 20, 0.08) 0%, rgba(7, 11, 20, 0.45) 100%);
         z-index: 1;
       }
 
@@ -53,18 +53,13 @@
         position: relative;
         width: 100%;
         max-width: 560px;
-        background: rgba(10, 15, 28, 0.76);
+        background: rgba(11, 19, 38, 0.78);
         border-radius: 18px;
-        padding: 18px 20px;
-        border: 1.5px solid transparent;
-        background-image:
-          linear-gradient(rgba(10, 15, 28, 0.80), rgba(10, 15, 28, 0.80)),
-          linear-gradient(135deg, #38bdf8, #6366f1, #a855f7);
-        background-origin: border-box;
-        background-clip: padding-box, border-box;
+        padding: 16px 20px;
+        border: 1.5px solid rgba(96, 165, 250, 0.45);
         box-shadow:
-          0 0 18px rgba(56, 189, 248, 0.28),
-          0 0 28px rgba(168, 85, 247, 0.24),
+          0 0 16px rgba(56, 189, 248, 0.22),
+          0 0 24px rgba(168, 85, 247, 0.16),
           0 16px 36px rgba(0, 0, 0, 0.55);
       }
 
@@ -83,26 +78,43 @@
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.4px;
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(168, 85, 247, 0.35);
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.35);
         color: #f8fafc;
+        white-space: nowrap;
+      }
+
+      .top-status {
+        flex: 1;
+        text-align: center;
+        font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #f8fafc;
+        direction: rtl;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(125, 211, 252, 0.25);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .rainbow-bar {
         width: 100%;
-        height: 6px;
+        height: 7px;
         border-radius: 999px;
         margin-bottom: 12px;
         background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de);
       }
 
       .console-box {
-        position: relative;
         width: 100%;
-        height: 185px;
+        height: 175px;
         overflow-y: auto;
-        background: rgba(5, 9, 18, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(6, 12, 24, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.2);
         border-radius: 12px;
         padding: 12px 14px;
         font-family: "Courier New", Courier, monospace;
@@ -113,27 +125,13 @@
         word-break: break-word;
       }
 
-      .persian-status {
-        margin: 8px auto 10px auto;
-        padding: 6px 14px;
-        border-radius: 10px;
-        background: rgba(15, 23, 42, 0.88);
-        border: 1px solid rgba(148, 163, 184, 0.25);
-        text-align: center;
-        font-family: Tahoma, "Segoe UI", Arial, sans-serif;
-        font-size: 14px;
-        font-weight: 700;
-        color: #f8fafc;
-        direction: rtl;
-      }
-
       .footer {
         margin-top: 10px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         font-size: 12px;
-        color: #94a3b8;
+        color: #cbd5e1;
       }
     </style>
     <script src="./includes/js/utilities.js"></script>
@@ -146,14 +144,13 @@
       <div class="card">
         <div class="header">
           <span id="fw-badge" class="badge">FW 9.60</span>
+          <span id="top-status" class="top-status">جوکر جیلبریک نکرده</span>
           <span class="badge">Joker Muji</span>
         </div>
 
         <div class="rainbow-bar"></div>
 
-        <div id="console" class="console-box">
-          <div id="persian-status" class="persian-status">جوکر جیلبریک نکرده</div>
-        </div>
+        <div id="console" class="console-box"></div>
 
         <div class="footer">
           <span id="cache-status">Initializing...</span>
@@ -180,7 +177,7 @@
         }
 
         const consoleEl = document.getElementById("console");
-        const persianStatusEl = document.getElementById("persian-status");
+        const topStatusEl = document.getElementById("top-status");
         const fwBadge = document.getElementById("fw-badge");
         const cacheStatus = document.getElementById("cache-status");
 
@@ -190,19 +187,19 @@
         let started = false;
 
         function setPersianStatus(mode) {
-          if (!persianStatusEl) return;
+          if (!topStatusEl) return;
           if (mode === "doing") {
-            persianStatusEl.textContent = "جوکر درحال جیلبریک";
-            persianStatusEl.style.color = "#38bdf8";
-            persianStatusEl.style.borderColor = "rgba(56, 189, 248, 0.55)";
+            topStatusEl.textContent = "جوکر درحال جیلبریک";
+            topStatusEl.style.color = "#38bdf8";
+            topStatusEl.style.borderColor = "rgba(56, 189, 248, 0.55)";
           } else if (mode === "done") {
-            persianStatusEl.textContent = "جوکر جیلبریک کرد";
-            persianStatusEl.style.color = "#2ee59d";
-            persianStatusEl.style.borderColor = "rgba(46, 229, 157, 0.55)";
+            topStatusEl.textContent = "جوکر جیلبریک کرد";
+            topStatusEl.style.color = "#2ee59d";
+            topStatusEl.style.borderColor = "rgba(46, 229, 157, 0.55)";
           } else {
-            persianStatusEl.textContent = "جوکر جیلبریک نکرده";
-            persianStatusEl.style.color = "#f8fafc";
-            persianStatusEl.style.borderColor = "rgba(148, 163, 184, 0.25)";
+            topStatusEl.textContent = "جوکر جیلبریک نکرده";
+            topStatusEl.style.color = "#f8fafc";
+            topStatusEl.style.borderColor = "rgba(125, 211, 252, 0.25)";
           }
         }
 
