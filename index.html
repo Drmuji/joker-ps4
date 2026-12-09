@@ -1,243 +1,308 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" manifest="PSFree.appcache">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-  <title>بهترین ها برای ایرانی | JoKer Muji</title>
-  <meta name="description" content="بهترین ها برای ایرانی - هاست جیلبریک PS4 توسط JoKer Muji">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./includes/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOKER MUJI | PS4 Host</title>
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html, body {
-      margin: 0 !important;
-      padding: 0 !important;
       width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
-      font-family: Tahoma, Arial, sans-serif;
+      height: 100%;
+      overflow: hidden;
+      background-color: #090d24;
+      font-family: Tahoma, "Vazirmatn", Arial, sans-serif;
       color: #ffffff;
-      background-color: #0d091d !important;
-      background-image:
-        linear-gradient(135deg, rgba(16, 10, 34, 0.52), rgba(10, 22, 48, 0.58)),
-        url("./assets/bg.jpg") !important;
-      background-position: center center !important;
-      background-size: cover !important;
-      background-repeat: no-repeat !important;
     }
 
-    body::before {
-      content: "";
+    .bg-layer {
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(circle at 18% 82%, rgba(168, 85, 247, 0.22), transparent 45%),
-        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.08), transparent 60%);
-      pointer-events: none;
       z-index: 0;
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-color: #090d24;
     }
 
-    .joker-stage {
-      position: relative;
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
       z-index: 1;
-      width: 100%;
-      min-height: 100vh;
-      padding: 24px;
-      display: flex;
-      justify-content: flex-start;
-      align-items: flex-end;
+      background:
+        linear-gradient(90deg, rgba(8, 13, 38, 0.35) 0%, rgba(16, 12, 48, 0.55) 55%, rgba(8, 12, 34, 0.75) 100%),
+        radial-gradient(circle at 25% 50%, rgba(28, 72, 210, 0.18), rgba(5, 8, 22, 0.65));
+      pointer-events: none;
     }
 
-    .glass-box {
-      width: 100%;
-      max-width: 470px;
-      padding: 22px 24px;
-      border-radius: 22px;
-      background: rgba(18, 15, 36, 0.56);
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
-      border: 1.5px solid rgba(192, 132, 252, 0.45);
-      box-shadow:
-        0 0 24px rgba(168, 85, 247, 0.35),
-        0 0 42px rgba(56, 189, 248, 0.18),
-        inset 0 0 18px rgba(255, 255, 255, 0.06);
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
     .brand-top {
+      font-weight: 700;
+      color: #e9eeff;
+    }
+
+    .status-top {
+      color: #a7c4ff;
+      direction: ltr;
+    }
+
+    .main-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: calc(100% - 96px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px 36px;
+    }
+
+    .glass-panel {
+      width: min(460px, 92vw);
+      background: rgba(16, 22, 48, 0.46);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(185, 210, 255, 0.32);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 12px;
     }
 
-    .brand-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #f5d0fe;
-      text-shadow:
-        0 0 10px rgba(192, 132, 252, 0.85),
-        0 0 22px rgba(56, 189, 248, 0.55);
-    }
-
-    .joker-badge {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fde047;
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
-      white-space: nowrap;
-    }
-
-    .status-line {
-      margin: 6px 0;
-      font-size: 13px;
-      color: #7dd3fc;
-      text-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
-    }
-
-    .status {
-      margin: 4px 0 14px;
-      font-size: 12px;
-      color: #e9d5ff;
-      opacity: 0.9;
-    }
-
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    #kernel-options {
-      display: none;
-    }
-
-    #jeilbrek {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
+    .panel-title {
       font-size: 16px;
-      font-weight: 800;
-      color: #090614;
-      background: linear-gradient(90deg, #c084fc 0%, #38bdf8 55%, #facc15 100%);
-      box-shadow:
-        0 0 18px rgba(192, 132, 252, 0.65),
-        0 0 28px rgba(56, 189, 248, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      font-weight: 700;
+      color: #ffffff;
     }
 
-    #jeilbrek:hover {
-      transform: translateY(-1px);
-      box-shadow:
-        0 0 24px rgba(192, 132, 252, 0.85),
-        0 0 36px rgba(250, 204, 21, 0.45);
+    .panel-badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #dce7ff;
     }
 
-    .auto-option {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #f3e8ff;
-      cursor: pointer;
-    }
-
-    .auto-option input[type="checkbox"] {
-      width: 16px;
+    .rainbow-bar {
+      width: 100%;
       height: 16px;
-      accent-color: #38bdf8;
-      cursor: pointer;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: linear-gradient(
+        90deg,
+        #ff3b30 0%,
+        #ff9500 18%,
+        #ffcc00 36%,
+        #34c759 55%,
+        #00c7be 75%,
+        #007aff 90%,
+        #af52de 100%
+      );
+      box-shadow: 0 0 14px rgba(120, 170, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    #console {
-      margin: 14px 0 0;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: rgba(7, 9, 20, 0.72);
-      border: 1px solid rgba(192, 132, 252, 0.3);
-      color: #fde047;
-      font-size: 12px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-word;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+    .info-box {
+      background: rgba(8, 12, 28, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #e6eeff;
     }
 
-    #emx-toast {
-      position: fixed;
-      top: 18px;
-      left: 18px;
-      z-index: 20;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(18, 15, 36, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-      color: #f8fafc;
-      font-size: 12px;
+    .fw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .fw-btn {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    #emx-toast strong {
-      color: #c084fc;
+    .fw-btn:hover,
+    .fw-btn:focus {
+      background: rgba(92, 145, 255, 0.34);
+      border-color: rgba(185, 215, 255, 0.7);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .fw-btn.primary {
+      grid-column: span 2;
+      background: linear-gradient(90deg, rgba(52, 120, 246, 0.48), rgba(155, 81, 224, 0.45));
+      border-color: rgba(195, 215, 255, 0.5);
+    }
+
+    .sub-actions {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .sub-link {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      color: #d8e5ff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sub-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .bottom-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 24px;
+      font-size: 12px;
+      background: rgba(6, 9, 22, 0.58);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #dce6ff;
+    }
+
+    .slide-indicator {
+      direction: ltr;
+      font-size: 11.5px;
+      color: #9ec0ff;
     }
   </style>
 </head>
 <body>
-  <div class="joker-stage">
-    <main class="glass-box">
-      <header class="brand-top">
-        <h1 class="brand-title">بهترین ها برای ایرانی</h1>
-        <span class="joker-badge">JoKer Muji</span>
-      </header>
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay"></div>
 
-      <h3 id="UA" class="status-line">Running on:</h3>
-      <p id="cache-status" class="status">در حال بررسی کش آفلاین...</p>
+  <header class="top-bar">
+    <div class="brand-top">JOKER MUJI | هاست چندنسخه‌ای PS4</div>
+    <div class="status-top" id="fwDetect">FW: DETECTING...</div>
+  </header>
 
-      <section class="controls" aria-label="Exploit controls">
-        <form id="kernel-options" aria-hidden="true">
-          <input type="radio" name="kernel" id="lapse-exploit" value="lapse" checked>
-          <label for="lapse-exploit">Lapse</label>
-          <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
-          <label for="netctrl-exploit">NetCtrl</label>
-        </form>
+  <main class="main-wrap">
+    <section class="glass-panel" aria-label="منوی اکسپلویت">
+      <div class="panel-header">
+        <div class="panel-title">Joker Muji — انتخاب نسخه</div>
+        <div class="panel-badge">FW 6.00 – 11.00+</div>
+      </div>
 
-        <button id="jeilbrek" type="button">اجرای جیلبریک</button>
+      <div class="rainbow-bar"></div>
 
-        <label class="auto-option" for="autoJbInput">
-          <input id="autoJbInput" type="checkbox">
-          <span id="autoJbLabel">تلاش خودکار</span>
-        </label>
-      </section>
+      <div class="info-box">
+        <div><strong>وضعیت:</strong> آماده اجرا روی مرورگر PS4 (تمرکز روی 9.60)</div>
+        <div><strong>راهنما:</strong> پیش از اجرای مجدد پس از تغییر فایل‌ها، کش مرورگر را پاک کنید.</div>
+      </div>
 
-      <pre id="console">آماده است. دکمه اجرای جیلبریک را بزنید.</pre>
-    </main>
-  </div>
+      <div class="fw-grid">
+        <a class="fw-btn primary" href="exploit.html">اجرای مستقیم اکسپلویت (FW 9.60 / Auto)</a>
+        <a class="fw-btn" href="672/index.html">Firmware 6.72</a>
+        <a class="fw-btn" href="900/index.html">Firmware 9.00</a>
+        <a class="fw-btn" href="960/index.html">Firmware 9.60</a>
+        <a class="fw-btn" href="1100/index.html">Firmware 11.00</a>
+      </div>
 
-  <div id="emx-toast" role="status" aria-live="polite">
-    <strong>JoKer Muji</strong>
-    <span id="emx-toast-message">GoldHEN آماده است.</span>
-  </div>
+      <div class="sub-actions">
+        <a class="sub-link" href="dashboard.html">داشبورد / ابزارها</a>
+        <a class="sub-link" href="payloads/index.html">بخش پیلودها</a>
+      </div>
+    </section>
+  </main>
 
-  <script src="./src/main.js"></script>
-  <script src="./includes/script.js"></script>
+  <footer class="bottom-bar">
+    <div>⊗ اجرا &nbsp;&nbsp;|&nbsp;&nbsp; ○ بازگشت &nbsp;&nbsp;|&nbsp;&nbsp; □ تمام‌صفحه</div>
+    <div class="slide-indicator" id="slideIndicator">BG: assets/bg.jpg (1/6)</div>
+  </footer>
+
+  <script>
+    (function () {
+      const bgFiles = [
+        "assets/bg.jpg",
+        "assets/bg1.jpg",
+        "assets/bg2.jpg",
+        "assets/bg3.jpg",
+        "assets/bg4.jpg",
+        "assets/bg5.jpg"
+      ];
+
+      const storageKey = "joker_ps4_bg_index";
+      let nextIndex = 0;
+
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved !== null) {
+          const prevIndex = parseInt(saved, 10);
+          if (!Number.isNaN(prevIndex)) {
+            nextIndex = (prevIndex + 1) % bgFiles.length;
+          }
+        }
+        localStorage.setItem(storageKey, String(nextIndex));
+      } catch (e) {
+        nextIndex = 0;
+      }
+
+      const bgLayer = document.getElementById("bgLayer");
+      const indicator = document.getElementById("slideIndicator");
+      const chosenBg = bgFiles[nextIndex];
+
+      if (bgLayer) {
+        bgLayer.style.backgroundImage = `url('${chosenBg}')`;
+      }
+      if (indicator) {
+        indicator.textContent = `BG: ${chosenBg} (${nextIndex + 1}/${bgFiles.length})`;
+      }
+
+      const ua = navigator.userAgent || "";
+      const fwMatch = ua.match(/PlayStation 4\/([0-9.]+)/i);
+      const fwEl = document.getElementById("fwDetect");
+      if (fwEl) {
+        fwEl.textContent = fwMatch ? `PS4 FW: ${fwMatch[1]}` : "BROWSER READY";
+      }
+    })();
+  </script>
 </body>
 </html>
