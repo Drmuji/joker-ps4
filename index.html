@@ -1,443 +1,321 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" manifest="PSFree.manifest">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOKER MUJI | PS4 Auto Jailbreak</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<html manifest="PSFree.manifest">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joker Muji PS4 Auto Jailbreak</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #060a1f;
-      font-family: Tahoma, Arial, sans-serif;
-      color: #ffffff;
-    }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070b14;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        color: #ffffff;
+      }
 
-    #bgImg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      background-color: #060a1f;
-    }
+      #bg-img {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
 
-    .bg-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      background: linear-gradient(
-        90deg,
-        rgba(6, 10, 28, 0.14) 0%,
-        rgba(10, 14, 38, 0.28) 55%,
-        rgba(5, 8, 24, 0.50) 100%
-      );
-      pointer-events: none;
-    }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(7, 11, 20, 0.25), rgba(7, 11, 20, 0.78));
+        z-index: 1;
+      }
 
-    .main-wrap {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
-      padding: 24px 28px;
-    }
+      .container {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
 
-    .glass-card {
-      width: min(560px, 92vw);
-      max-height: 84vh;
-      display: flex;
-      flex-direction: column;
-      background: rgba(14, 20, 46, 0.64);
-      border: 1px solid rgba(190, 215, 255, 0.36);
-      border-radius: 18px;
-      padding: 18px 20px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
-    }
+      .card {
+        width: 100%;
+        max-width: 720px;
+        background: rgba(12, 18, 32, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 20px;
+        padding: 24px 28px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        gap: 12px;
+      }
 
-    .joker-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #f8fafc;
+      }
 
-    .fw-tag {
-      font-size: 11.5px;
-      direction: ltr;
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: #dceaff;
-      background: rgba(8, 13, 32, 0.65);
-      border: 1px solid rgba(175, 205, 255, 0.26);
-    }
+      .rainbow-bar {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+        background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #00c7be, #007aff, #af52de);
+      }
 
-    .spectrum-bar {
-      width: 100%;
-      height: 24px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      background: linear-gradient(
-        90deg,
-        #1e6bff 0%,
-        #17d4ff 22%,
-        #2ee59d 45%,
-        #ffe24a 68%,
-        #ff8a2b 85%,
-        #b84dff 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.36);
-      box-shadow: 0 0 14px rgba(46, 229, 157, 0.2);
-    }
+      .console-box {
+        width: 100%;
+        height: 230px;
+        overflow-y: auto;
+        background: rgba(5, 9, 18, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 16px 18px;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 15px;
+        line-height: 1.65;
+        color: #e2e8f0;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
 
-    .log-panel {
-      width: 100%;
-      flex: 1;
-      min-height: 150px;
-      max-height: 42vh;
-      overflow-y: auto;
-      background: rgba(7, 11, 26, 0.74);
-      border: 1px solid rgba(185, 210, 255, 0.24);
-      border-radius: 12px;
-      padding: 12px 14px;
-      direction: ltr;
-      text-align: left;
-    }
+      .footer {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #94a3b8;
+      }
+    </style>
+    <script src="./includes/js/utilities.js"></script>
+  </head>
+  <body>
+    <img id="bg-img" src="assets/bg.jpg" alt="" />
+    <div class="overlay"></div>
 
-    #console {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #eef4ff;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-  </style>
-</head>
-<body>
-  <img id="bgImg" src="" alt="" />
-  <div class="bg-overlay"></div>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <span id="fw-badge" class="badge">FW 9.60</span>
+          <span class="badge">Joker Muji</span>
+        </div>
 
-  <main class="main-wrap">
-    <section class="glass-card">
-      <div class="card-top">
-        <div class="joker-pill">Joker Muji</div>
-        <div class="fw-tag" id="fwTag">FW: DETECTING...</div>
+        <div class="rainbow-bar"></div>
+
+        <div id="console" class="console-box"></div>
+
+        <div class="footer">
+          <span id="cache-status">Initializing...</span>
+          <span>PSFree + Lapse Auto Host</span>
+        </div>
       </div>
+    </div>
 
-      <div class="spectrum-bar"></div>
+    <script>
+      (function () {
+        const bgFiles = [
+          "assets/bg.jpg",
+          "assets/bg1.jpg",
+          "assets/bg2.jpg",
+          "assets/bg3.jpg",
+          "assets/bg4.jpg",
+          "assets/bg5.jpg"
+        ];
 
-      <div class="log-panel" id="logPanel">
-        <pre id="console"></pre>
-      </div>
-    </section>
-  </main>
-
-  <script src="./includes/js/utilities.js"></script>
-  <script>
-    (function () {
-      const bgFiles = [
-        "assets/bg.jpg",
-        "assets/bg1.jpg",
-        "assets/bg2.jpg",
-        "assets/bg3.jpg",
-        "assets/bg4.jpg",
-        "assets/bg5.jpg"
-      ];
-
-      const bgKey = "joker_bg_counter_v5";
-      const jbDoneKey = "joker_ps4_jailbroken_done";
-      let bgIdx = 0;
-
-      try {
-        let currentNum = -1;
-        const lsVal = localStorage.getItem(bgKey);
-        const ssVal = sessionStorage.getItem(bgKey);
-
-        if (lsVal !== null && !Number.isNaN(parseInt(lsVal, 10))) {
-          currentNum = parseInt(lsVal, 10);
-        } else if (ssVal !== null && !Number.isNaN(parseInt(ssVal, 10))) {
-          currentNum = parseInt(ssVal, 10);
+        const bgImg = document.getElementById("bg-img");
+        if (bgImg) {
+          const idx = Math.floor(Math.random() * bgFiles.length);
+          bgImg.src = bgFiles[idx];
         }
 
-        bgIdx = (currentNum + 1) % bgFiles.length;
-        localStorage.setItem(bgKey, String(bgIdx));
-        sessionStorage.setItem(bgKey, String(bgIdx));
-      } catch (e) {
-        bgIdx = Math.floor(Date.now() / 1000) % bgFiles.length;
-      }
+        const consoleEl = document.getElementById("console");
+        const fwBadge = document.getElementById("fw-badge");
+        const cacheStatus = document.getElementById("cache-status");
 
-      const bgImg = document.getElementById("bgImg");
-      if (bgImg) {
-        bgImg.src = bgFiles[bgIdx];
-      }
+        const jbDoneKey = "joker_ps4_jailbroken_done";
+        let retried = false;
+        let started = false;
 
-      const ua = navigator.userAgent || "";
-      const is67x = (
-        (ua.indexOf(" 6.70") !== -1) ||
-        (ua.indexOf(" 6.71") !== -1) ||
-        (ua.indexOf(" 6.72") !== -1)
-      );
-
-      const fwVersion = (function () {
+        // پاک کردن وضعیت قدیمی در localStorage تا بعد از خاموش و روشن شدن کنسول، اشتباهاً متوقف نشود
         try {
-          const start = ua.indexOf("5.0 (");
-          const end = ua.indexOf(") Apple");
-          if (start !== -1 && end !== -1 && end > start + 19) {
-            return ua.substring(start + 19, end).replace("layStation 4/", "");
-          }
+          localStorage.removeItem(jbDoneKey);
         } catch (e) {}
-        return "9.60";
-      })();
 
-      const fwTag = document.getElementById("fwTag");
-      if (fwTag) {
-        fwTag.textContent = "FW " + fwVersion;
-      }
-
-      window.entrypoint672_result = 0;
-      window.exploitsetup672_result = 0;
-      const consoleElement = document.getElementById("console");
-      const logPanel = document.getElementById("logPanel");
-
-      function setJailbrokenState() {
-        try {
-          localStorage.setItem(jbDoneKey, "yes");
-        } catch (e) {}
-      }
-
-      function checkAlreadyJailbroken() {
-        try {
-          return localStorage.getItem(jbDoneKey) === "yes";
-        } catch (e) {
-          return false;
-        }
-      }
-
-      let lastProgressEl = null;
-
-      function appendLog(msg, color, isProgressLine) {
-        if (!consoleElement) return;
-        const text = String(msg || "");
-        const lower = text.toLowerCase();
-
-        if (
-          lower.indexOf("already jailbroken") !== -1 ||
-          lower.indexOf("kernel exploit succeeded") !== -1 ||
-          lower.indexOf("goldhen is already loaded") !== -1 ||
-          lower.indexOf("goldhen loaded") !== -1 ||
-          lower.indexOf("payload sent") !== -1 ||
-          lower.indexOf("awaiting payload") !== -1
-        ) {
-          setJailbrokenState();
-        }
-
-        if (isProgressLine && lastProgressEl && lastProgressEl.parentNode === consoleElement) {
-          lastProgressEl.textContent = text;
-          if (color) lastProgressEl.style.color = color;
-          if (logPanel) logPanel.scrollTop = logPanel.scrollHeight;
-          return;
-        }
-
-        const line = document.createElement("div");
-        if (color) {
-          line.style.color = color;
-        }
-        line.textContent = text;
-        consoleElement.appendChild(line);
-
-        if (isProgressLine) {
-          lastProgressEl = line;
-        } else {
-          lastProgressEl = null;
-        }
-
-        if (logPanel) {
-          logPanel.scrollTop = logPanel.scrollHeight;
-        }
-      }
-
-      if (typeof window.log !== "function") {
-        window.log = function (msg, color) {
-          appendLog(msg, color, false);
-        };
-      } else {
-        const origLog = window.log;
-        window.log = function (msg, color) {
+        function setJailbrokenState() {
           try {
-            origLog(msg, color);
+            sessionStorage.setItem(jbDoneKey, "yes");
           } catch (e) {}
-          appendLog(msg, color, false);
-        };
-      }
+        }
 
-      if (window.applicationCache) {
-        const appCache = window.applicationCache;
-
-        appCache.addEventListener("checking", function () {
-          appendLog("Checking offline manifest...", "#60a5fa", false);
-        }, false);
-
-        appCache.addEventListener("downloading", function () {
-          appendLog("Downloading offline cache... 0%", "#38bdf8", true);
-        }, false);
-
-        appCache.addEventListener("progress", function (e) {
-          if (e && typeof e.loaded === "number" && typeof e.total === "number" && e.total > 0) {
-            const pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
-            const color = pct < 40 ? "#38bdf8" : (pct < 80 ? "#facc15" : "#22d3ee");
-            appendLog("Downloading offline cache: " + pct + "% (" + e.loaded + "/" + e.total + ")", color, true);
-          } else {
-            appendLog("Downloading offline cache files...", "#38bdf8", true);
-          }
-        }, false);
-
-        appCache.addEventListener("cached", function () {
-          appendLog("Offline cache download complete (100%)!", "#2ee59d", false);
-        }, false);
-
-        appCache.addEventListener("updateready", function () {
+        function checkAlreadyJailbroken() {
           try {
-            appCache.swapCache();
-          } catch (e) {}
-          appendLog("Offline cache updated and complete (100%)!", "#2ee59d", false);
-        }, false);
-
-        appCache.addEventListener("noupdate", function () {
-          appendLog("Offline cache ready (100%).", "#2ee59d", false);
-        }, false);
-
-        appCache.addEventListener("error", function () {
-          if (navigator.onLine === false) {
-            appendLog("Running in offline cache mode.", "#2ee59d", false);
+            return sessionStorage.getItem(jbDoneKey) === "yes";
+          } catch (e) {
+            return false;
           }
-        }, false);
-      }
-
-      const defaultPayloadPath = "./includes/payloads/GoldHEN/goldhen_v2.4b18.10.bin";
-
-      try {
-        localStorage.setItem("bareboneJB", "true");
-        sessionStorage.setItem("payload_path", defaultPayloadPath);
-        if (localStorage.getItem("exploitChain") === null || Number.isNaN(parseFloat(localStorage.getItem("exploitChain")))) {
-          localStorage.setItem("exploitChain", is67x ? "2" : "1");
-        }
-      } catch (e) {}
-
-      let retried = false;
-      let started = false;
-
-      function autoRetry(reason) {
-        if (retried || checkAlreadyJailbroken()) return;
-        retried = true;
-        appendLog("Auto-retry scheduled: " + reason, "#ffe24a", false);
-        setTimeout(function () {
-          window.location.reload();
-        }, 2500);
-      }
-
-      window.addEventListener("error", function (ev) {
-        if (checkAlreadyJailbroken()) return;
-        const txt = (ev && ev.message) ? ev.message : "Runtime error";
-        if (txt.indexOf("HEN") !== -1 || txt.indexOf("Memory") !== -1 || txt.indexOf("Script") !== -1) {
-          autoRetry(txt);
-        }
-      });
-
-      async function runInlineExploit() {
-        if (started) return;
-        started = true;
-
-        if (checkAlreadyJailbroken()) {
-          appendLog("Already jailbroken — no need to re-jailbreak.", "#2ee59d", false);
-          return;
         }
 
-        try {
-          if (typeof updateJbStats === "function") {
-            try { updateJbStats(1, 0); } catch (e) {}
-          }
+        function appendLog(message, color, trackSuccess = true) {
+          if (!consoleEl) return;
+          const span = document.createElement("span");
+          span.textContent = message + "\n";
+          if (color) span.style.color = color;
+          consoleEl.appendChild(span);
+          consoleEl.scrollTop = consoleEl.scrollHeight;
 
-          const chain = parseInt(localStorage.getItem("exploitChain") || "1", 10);
-
-          if (chain === 2 && is67x) {
-            appendLog("Loading 6.72 entrypoint...", "#93c5fd", false);
-            await getScript("./src/badhoist/672entrypoint.js");
-            await sleep(150);
-            if (window.entrypoint672_result < 1) {
-              autoRetry("6.72 entrypoint not ready");
-              return;
-            }
-            await getScript("./src/badhoist/672kexploit.js");
-            const res = KernelExploit672();
-            if (res === 0 || res === 91 || res === 179) {
-              setJailbrokenState();
-              getPayload672(sessionStorage.getItem("payload_path") || defaultPayloadPath);
-              if (typeof jailbreakSuccess === "function") jailbreakSuccess(fwVersion);
-            } else {
-              autoRetry("672 kernel code " + res);
-            }
-            return;
-          }
-
-          if (chain === 0) {
-            appendLog("Loading modular PSFree Lapse for FW " + fwVersion + "...", "#93c5fd", false);
-            await getScript("./src/psfree-lapse/alert.mjs");
-            return;
-          }
-
-          if (chain === 3 || chain === 4) {
-            appendLog("Loading CssFontFace chain for FW " + fwVersion + "...", "#93c5fd", false);
-            await getScript("./src/cssfontface/main.js");
-            if (typeof doCssFontFaceJailbreak === "function") {
-              doCssFontFaceJailbreak();
-            }
-            return;
-          }
-
-          appendLog("Loading PSFree lapse bundle for FW " + fwVersion + "...", "#93c5fd", false);
-          await getScript("./src/psfree-lapse/bundle.js");
-          if (typeof doJailBreak === "function") {
-            await doJailBreak();
+          const lower = String(message).toLowerCase();
+          if (
+            trackSuccess &&
+            (lower.includes("already jailbroken") ||
+              lower.includes("kernel exploit succeeded") ||
+              lower.includes("goldhen loaded"))
+          ) {
             setJailbrokenState();
           }
-        } catch (err) {
-          autoRetry(err && err.message ? err.message : "Exploit error");
         }
-      }
 
-      document.addEventListener("DOMContentLoaded", function () {
-        setTimeout(runInlineExploit, 400);
-      });
-    })();
-  </script>
-</body>
+        window.log = function (message, color) {
+          appendLog(message, color, true);
+        };
+
+        function detectFirmware() {
+          const ua = navigator.userAgent || "";
+          const match = ua.match(/layStation 4\/([0-9]+\.[0-9]+)/i);
+          return match ? match[1] : "9.60";
+        }
+
+        const fwVersion = detectFirmware();
+        if (fwBadge) {
+          fwBadge.textContent = "FW " + fwVersion;
+        }
+
+        window.user = {
+          ps4Fw: parseFloat(fwVersion),
+          clearLog: false,
+          payload: "./includes/payloads/GoldHEN/goldhen_v2.4b18.10.bin"
+        };
+
+        async function runInlineExploit() {
+          if (started) return;
+          started = true;
+
+          if (checkAlreadyJailbroken()) {
+            appendLog("Already jailbroken — no need to re-jailbreak.", "#2ee59d", false);
+            return;
+          }
+
+          if (typeof updateJbStats === "function") {
+            updateJbStats(1, 0);
+          }
+
+          appendLog("Starting auto jailbreak for FW " + fwVersion + "...", "#38bdf8", false);
+
+          try {
+            await getScript("./src/psfree-lapse/bundle.js");
+            if (typeof window.doJailBreak === "function") {
+              await window.doJailBreak();
+            } else {
+              appendLog("Exploit bundle loaded. Waiting for execution...", "#facc15", false);
+            }
+          } catch (err) {
+            appendLog("Error: " + (err && err.message ? err.message : err), "#f87171", false);
+            if (!retried) {
+              retried = true;
+              started = false;
+              appendLog("Retrying in 3 seconds...", "#fbbf24", false);
+              setTimeout(runInlineExploit, 3000);
+            }
+          }
+        }
+
+        function handleCacheAndStart() {
+          const appCache = window.applicationCache;
+          if (!appCache) {
+            if (cacheStatus) cacheStatus.textContent = "Direct mode";
+            runInlineExploit();
+            return;
+          }
+
+          appendLog("Checking offline manifest...", "#94a3b8", false);
+
+          appCache.addEventListener("downloading", function () {
+            if (cacheStatus) cacheStatus.textContent = "Downloading offline cache...";
+            appendLog("Downloading offline cache...", "#38bdf8", false);
+          });
+
+          appCache.addEventListener("progress", function (e) {
+            if (e && e.lengthComputable && cacheStatus) {
+              const pct = Math.round((e.loaded / e.total) * 100);
+              cacheStatus.textContent = "Caching: " + pct + "%";
+            }
+          });
+
+          appCache.addEventListener("cached", function () {
+            if (cacheStatus) cacheStatus.textContent = "Offline cache ready";
+            appendLog("Offline cache complete! Starting jailbreak...", "#2ee59d", false);
+            setTimeout(runInlineExploit, 1000);
+          });
+
+          appCache.addEventListener("updateready", function () {
+            try {
+              appCache.swapCache();
+            } catch (e) {}
+            if (cacheStatus) cacheStatus.textContent = "Cache updated";
+            appendLog("Offline cache updated! Reloading...", "#2ee59d", false);
+            setTimeout(function () {
+              window.location.reload();
+            }, 800);
+          });
+
+          appCache.addEventListener("noupdate", function () {
+            if (cacheStatus) cacheStatus.textContent = "Offline cache active";
+            appendLog("Running in offline cache mode.", "#2ee59d", false);
+            setTimeout(runInlineExploit, 600);
+          });
+
+          appCache.addEventListener("error", function () {
+            if (cacheStatus) cacheStatus.textContent = "Offline / Fallback mode";
+            appendLog("Running in offline cache mode.", "#2ee59d", false);
+            setTimeout(runInlineExploit, 600);
+          });
+
+          if (appCache.status === appCache.IDLE || appCache.status === appCache.UNCACHED) {
+            setTimeout(function () {
+              if (!started) {
+                if (cacheStatus) cacheStatus.textContent = "Offline mode";
+                runInlineExploit();
+              }
+            }, 1500);
+          }
+        }
+
+        window.addEventListener("load", handleCacheAndStart);
+      })();
+    </script>
+  </body>
 </html>
