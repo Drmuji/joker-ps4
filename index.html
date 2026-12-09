@@ -177,7 +177,6 @@
       ];
 
       const bgKey = "joker_ps4_bg_seq";
-      const jbDoneKey = "joker_ps4_already_jb";
       let bgIdx = 0;
 
       try {
@@ -226,37 +225,13 @@
       const consoleElement = document.getElementById("console");
       const logPanel = document.getElementById("logPanel");
 
-      function markAlreadyJailbroken() {
-        try {
-          localStorage.setItem(jbDoneKey, "1");
-        } catch (e) {}
-      }
-
-      function isMarkedJailbroken() {
-        try {
-          return localStorage.getItem(jbDoneKey) === "1";
-        } catch (e) {
-          return false;
-        }
-      }
-
       function appendLog(msg, color) {
         if (!consoleElement) return;
-        const text = String(msg || "");
-        if (
-          text.indexOf("Already jailbroken") !== -1 ||
-          text.indexOf("already jailbroken") !== -1 ||
-          text.indexOf("Kernel exploit succeeded") !== -1 ||
-          text.indexOf("GoldHEN") !== -1
-        ) {
-          markAlreadyJailbroken();
-        }
-
         const line = document.createElement("div");
         if (color) {
           line.style.color = color;
         }
-        line.textContent = text;
+        line.textContent = String(msg || "");
         consoleElement.appendChild(line);
         if (logPanel) {
           logPanel.scrollTop = logPanel.scrollHeight;
@@ -275,6 +250,48 @@
         };
       }
 
+      // مدیریت کش آفلاین مرورگر PS4
+      let cacheReady = true;
+      if (window.applicationCache) {
+        const appCache = window.applicationCache;
+        if (appCache.status === appCache.DOWNLOADING || appCache.status === appCache.CHECKING) {
+          cacheReady = false;
+          appendLog("Caching offline files, please wait...", "#38bdf8");
+        }
+        appCache.addEventListener("checking", function () {
+          appendLog("Checking offline manifest...", "#93c5fd");
+        }, false);
+        appCache.addEventListener("downloading", function () {
+          cacheReady = false;
+          appendLog("Downloading offline cache...", "#38bdf8");
+        }, false);
+        appCache.addEventListener("cached", function () {
+          cacheReady = true;
+          appendLog("Offline cache installed successfully!", "#2ee59d");
+          setTimeout(function () {
+            runInlineExploit();
+          }, 500);
+        }, false);
+        appCache.addEventListener("updateready", function () {
+          try {
+            appCache.swapCache();
+          } catch (e) {}
+          cacheReady = true;
+          appendLog("Offline cache updated!", "#2ee59d");
+          setTimeout(function () {
+            runInlineExploit();
+          }, 500);
+        }, false);
+        appCache.addEventListener("noupdate", function () {
+          cacheReady = true;
+          appendLog("Offline cache up to date.", "#2ee59d");
+        }, false);
+        appCache.addEventListener("error", function () {
+          cacheReady = true;
+          appendLog("Cache check skipped (offline/cached mode).", "#ffe24a");
+        }, false);
+      }
+
       const defaultPayloadPath = "./includes/payloads/GoldHEN/goldhen_v2.4b18.10.bin";
 
       try {
@@ -286,8 +303,10 @@
       } catch (e) {}
 
       let retried = false;
+      let started = false;
+
       function autoRetry(reason) {
-        if (retried || isMarkedJailbroken()) return;
+        if (retried) return;
         retried = true;
         appendLog("Auto-retry scheduled: " + reason, "#ffe24a");
         setTimeout(function () {
@@ -296,7 +315,6 @@
       }
 
       window.addEventListener("error", function (ev) {
-        if (isMarkedJailbroken()) return;
         const txt = (ev && ev.message) ? ev.message : "Runtime error";
         if (txt.indexOf("HEN") !== -1 || txt.indexOf("Memory") !== -1 || txt.indexOf("Script") !== -1) {
           autoRetry(txt);
@@ -304,10 +322,8 @@
       });
 
       async function runInlineExploit() {
-        if (isMarkedJailbroken()) {
-          appendLog("Already jailbroken — GoldHEN is already active.", "#2ee59d");
-          return;
-        }
+        if (started || !cacheReady) return;
+        started = true;
 
         try {
           if (typeof updateJbStats === "function") {
@@ -327,7 +343,6 @@
             await getScript("./src/badhoist/672kexploit.js");
             const res = KernelExploit672();
             if (res === 0 || res === 91 || res === 179) {
-              markAlreadyJailbroken();
               getPayload672(sessionStorage.getItem("payload_path") || defaultPayloadPath);
               if (typeof jailbreakSuccess === "function") jailbreakSuccess(fwVersion);
             } else {
@@ -362,7 +377,11 @@
       }
 
       document.addEventListener("DOMContentLoaded", function () {
-        setTimeout(runInlineExploit, 300);
+        setTimeout(function () {
+          if (cacheReady) {
+            runInlineExploit();
+          }
+        }, 400);
       });
     })();
   </script>
