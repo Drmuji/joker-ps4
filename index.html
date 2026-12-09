@@ -44,7 +44,7 @@
         width: 100%;
         height: 100%;
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: flex-end;
         padding: 20px 28px;
       }
@@ -167,11 +167,18 @@
         const cacheStatus = document.getElementById("cache-status");
 
         const jbDoneKey = "joker_ps4_jailbroken_done";
+        const defaultPayload = "./includes/payloads/GoldHEN/goldhen_v2.4b18.10.bin";
         let retried = false;
         let started = false;
 
         try {
           localStorage.removeItem(jbDoneKey);
+        } catch (e) {}
+
+        try {
+          if (!sessionStorage.getItem("payload_path")) {
+            sessionStorage.setItem("payload_path", defaultPayload);
+          }
         } catch (e) {}
 
         function setJailbrokenState() {
@@ -225,7 +232,7 @@
         window.user = {
           ps4Fw: parseFloat(fwVersion),
           clearLog: false,
-          payload: "./includes/payloads/GoldHEN/goldhen_v2.4b18.10.bin"
+          payload: defaultPayload
         };
 
         async function runInlineExploit() {
