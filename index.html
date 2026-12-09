@@ -24,27 +24,28 @@
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      bottom: 0;
+      width: 100vw;
+      height: 100vh;
       z-index: 0;
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
       background-color: #060a1f;
+      transform: translateZ(0);
     }
 
     .bg-overlay {
       position: fixed;
       top: 0;
       left: 0;
-      right: 0;
-      bottom: 0;
+      width: 100vw;
+      height: 100vh;
       z-index: 1;
       background: linear-gradient(
         90deg,
         rgba(6, 10, 28, 0.14) 0%,
-        rgba(10, 14, 38, 0.30) 55%,
-        rgba(5, 8, 24, 0.52) 100%
+        rgba(10, 14, 38, 0.28) 55%,
+        rgba(5, 8, 24, 0.50) 100%
       );
       pointer-events: none;
     }
@@ -65,7 +66,7 @@
       max-height: 84vh;
       display: flex;
       flex-direction: column;
-      background: rgba(14, 20, 46, 0.62);
+      background: rgba(14, 20, 46, 0.64);
       border: 1px solid rgba(190, 215, 255, 0.36);
       border-radius: 18px;
       padding: 18px 20px;
@@ -127,7 +128,7 @@
       min-height: 150px;
       max-height: 42vh;
       overflow-y: auto;
-      background: rgba(7, 11, 26, 0.72);
+      background: rgba(7, 11, 26, 0.74);
       border: 1px solid rgba(185, 210, 255, 0.24);
       border-radius: 12px;
       padding: 12px 14px;
@@ -138,7 +139,7 @@
     #console {
       font-family: Consolas, "Courier New", monospace;
       font-size: 12.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: #eef4ff;
       white-space: pre-wrap;
       word-break: break-word;
@@ -176,20 +177,26 @@
         "assets/bg5.jpg"
       ];
 
-      const bgKey = "joker_ps4_bg_seq";
+      const bgKey = "joker_bg_counter_v4";
+      const jbDoneKey = "joker_ps4_jailbroken_done";
       let bgIdx = 0;
 
       try {
-        const savedBg = localStorage.getItem(bgKey);
-        if (savedBg !== null) {
-          const parsedBg = parseInt(savedBg, 10);
-          if (!Number.isNaN(parsedBg)) {
-            bgIdx = (parsedBg + 1) % bgFiles.length;
-          }
+        let currentNum = -1;
+        const lsVal = localStorage.getItem(bgKey);
+        const ssVal = sessionStorage.getItem(bgKey);
+
+        if (lsVal !== null && !Number.isNaN(parseInt(lsVal, 10))) {
+          currentNum = parseInt(lsVal, 10);
+        } else if (ssVal !== null && !Number.isNaN(parseInt(ssVal, 10))) {
+          currentNum = parseInt(ssVal, 10);
         }
+
+        bgIdx = (currentNum + 1) % bgFiles.length;
         localStorage.setItem(bgKey, String(bgIdx));
+        sessionStorage.setItem(bgKey, String(bgIdx));
       } catch (e) {
-        bgIdx = 0;
+        bgIdx = Math.floor(Date.now() / 1000) % bgFiles.length;
       }
 
       const bgDiv = document.getElementById("bgDiv");
@@ -225,70 +232,137 @@
       const consoleElement = document.getElementById("console");
       const logPanel = document.getElementById("logPanel");
 
-      function appendLog(msg, color) {
+      function setJailbrokenState() {
+        try {
+          localStorage.setItem(jbDoneKey, "yes");
+        } catch (e) {}
+      }
+
+      function checkAlreadyJailbroken() {
+        try {
+          return localStorage.getItem(jbDoneKey) === "yes";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      let lastProgressEl = null;
+
+      function appendLog(msg, color, isProgressLine) {
         if (!consoleElement) return;
+        const text = String(msg || "");
+        const lower = text.toLowerCase();
+
+        if (
+          lower.indexOf("already jailbroken") !== -1 ||
+          lower.indexOf("kernel exploit succeeded") !== -1 ||
+          lower.indexOf("goldhen is already loaded") !== -1 ||
+          lower.indexOf("goldhen loaded") !== -1 ||
+          lower.indexOf("payload sent") !== -1 ||
+          lower.indexOf("awaiting payload") !== -1
+        ) {
+          setJailbrokenState();
+        }
+
+        if (isProgressLine && lastProgressEl && lastProgressEl.parentNode === consoleElement) {
+          lastProgressEl.textContent = text;
+          if (color) lastProgressEl.style.color = color;
+          if (logPanel) logPanel.scrollTop = logPanel.scrollHeight;
+          return;
+        }
+
         const line = document.createElement("div");
         if (color) {
           line.style.color = color;
         }
-        line.textContent = String(msg || "");
+        line.textContent = text;
         consoleElement.appendChild(line);
+
+        if (isProgressLine) {
+          lastProgressEl = line;
+        } else {
+          lastProgressEl = null;
+        }
+
         if (logPanel) {
           logPanel.scrollTop = logPanel.scrollHeight;
         }
       }
 
       if (typeof window.log !== "function") {
-        window.log = appendLog;
+        window.log = function (msg, color) {
+          appendLog(msg, color, false);
+        };
       } else {
         const origLog = window.log;
         window.log = function (msg, color) {
           try {
             origLog(msg, color);
           } catch (e) {}
-          appendLog(msg, color);
+          appendLog(msg, color, false);
         };
       }
 
-      // مدیریت کش آفلاین مرورگر PS4
-      let cacheReady = true;
+      let cacheDownloading = false;
+
       if (window.applicationCache) {
         const appCache = window.applicationCache;
+
         if (appCache.status === appCache.DOWNLOADING || appCache.status === appCache.CHECKING) {
-          cacheReady = false;
-          appendLog("Caching offline files, please wait...", "#38bdf8");
+          cacheDownloading = true;
+          appendLog("Preparing offline cache download... 0%", "#38bdf8", true);
         }
+
         appCache.addEventListener("checking", function () {
-          appendLog("Checking offline manifest...", "#93c5fd");
+          appendLog("Checking offline manifest...", "#60a5fa", false);
         }, false);
+
         appCache.addEventListener("downloading", function () {
-          cacheReady = false;
-          appendLog("Downloading offline cache...", "#38bdf8");
+          cacheDownloading = true;
+          appendLog("Downloading offline cache... 0%", "#38bdf8", true);
         }, false);
+
+        appCache.addEventListener("progress", function (e) {
+          cacheDownloading = true;
+          let pct = 0;
+          if (e && typeof e.loaded === "number" && typeof e.total === "number" && e.total > 0) {
+            pct = Math.min(100, Math.round((e.loaded / e.total) * 100));
+            const color = pct < 40 ? "#38bdf8" : (pct < 80 ? "#facc15" : "#22d3ee");
+            appendLog("Downloading offline cache: " + pct + "% (" + e.loaded + "/" + e.total + ")", color, true);
+          } else {
+            appendLog("Downloading offline cache files...", "#38bdf8", true);
+          }
+        }, false);
+
         appCache.addEventListener("cached", function () {
-          cacheReady = true;
-          appendLog("Offline cache installed successfully!", "#2ee59d");
+          cacheDownloading = false;
+          appendLog("Offline cache download complete (100%)!", "#2ee59d", false);
           setTimeout(function () {
             runInlineExploit();
           }, 500);
         }, false);
+
         appCache.addEventListener("updateready", function () {
           try {
             appCache.swapCache();
           } catch (e) {}
-          cacheReady = true;
-          appendLog("Offline cache updated!", "#2ee59d");
+          cacheDownloading = false;
+          appendLog("Offline cache updated and complete (100%)!", "#2ee59d", false);
           setTimeout(function () {
             runInlineExploit();
           }, 500);
         }, false);
+
         appCache.addEventListener("noupdate", function () {
-          cacheReady = true;
-          appendLog("Offline cache up to date.", "#2ee59d");
+          cacheDownloading = false;
+          appendLog("Offline cache ready (100%).", "#2ee59d", false);
         }, false);
+
         appCache.addEventListener("error", function () {
-          cacheReady = true;
-          appendLog("Cache check skipped (offline/cached mode).", "#ffe24a");
+          cacheDownloading = false;
+          if (navigator.onLine === false) {
+            appendLog("Running in offline cache mode.", "#2ee59d", false);
+          }
         }, false);
       }
 
@@ -306,15 +380,16 @@
       let started = false;
 
       function autoRetry(reason) {
-        if (retried) return;
+        if (retried || checkAlreadyJailbroken()) return;
         retried = true;
-        appendLog("Auto-retry scheduled: " + reason, "#ffe24a");
+        appendLog("Auto-retry scheduled: " + reason, "#ffe24a", false);
         setTimeout(function () {
           window.location.reload();
         }, 2500);
       }
 
       window.addEventListener("error", function (ev) {
+        if (checkAlreadyJailbroken()) return;
         const txt = (ev && ev.message) ? ev.message : "Runtime error";
         if (txt.indexOf("HEN") !== -1 || txt.indexOf("Memory") !== -1 || txt.indexOf("Script") !== -1) {
           autoRetry(txt);
@@ -322,8 +397,13 @@
       });
 
       async function runInlineExploit() {
-        if (started || !cacheReady) return;
+        if (started || cacheDownloading) return;
         started = true;
+
+        if (checkAlreadyJailbroken()) {
+          appendLog("Already jailbroken — no need to re-jailbreak.", "#2ee59d", false);
+          return;
+        }
 
         try {
           if (typeof updateJbStats === "function") {
@@ -333,7 +413,7 @@
           const chain = parseInt(localStorage.getItem("exploitChain") || "1", 10);
 
           if (chain === 2 && is67x) {
-            appendLog("Loading 6.72 entrypoint...", "#93c5fd");
+            appendLog("Loading 6.72 entrypoint...", "#93c5fd", false);
             await getScript("./src/badhoist/672entrypoint.js");
             await sleep(150);
             if (window.entrypoint672_result < 1) {
@@ -343,6 +423,7 @@
             await getScript("./src/badhoist/672kexploit.js");
             const res = KernelExploit672();
             if (res === 0 || res === 91 || res === 179) {
+              setJailbrokenState();
               getPayload672(sessionStorage.getItem("payload_path") || defaultPayloadPath);
               if (typeof jailbreakSuccess === "function") jailbreakSuccess(fwVersion);
             } else {
@@ -352,13 +433,13 @@
           }
 
           if (chain === 0) {
-            appendLog("Loading modular PSFree Lapse for FW " + fwVersion + "...", "#93c5fd");
+            appendLog("Loading modular PSFree Lapse for FW " + fwVersion + "...", "#93c5fd", false);
             await getScript("./src/psfree-lapse/alert.mjs");
             return;
           }
 
           if (chain === 3 || chain === 4) {
-            appendLog("Loading CssFontFace chain for FW " + fwVersion + "...", "#93c5fd");
+            appendLog("Loading CssFontFace chain for FW " + fwVersion + "...", "#93c5fd", false);
             await getScript("./src/cssfontface/main.js");
             if (typeof doCssFontFaceJailbreak === "function") {
               doCssFontFaceJailbreak();
@@ -366,10 +447,11 @@
             return;
           }
 
-          appendLog("Loading PSFree lapse bundle for FW " + fwVersion + "...", "#93c5fd");
+          appendLog("Loading PSFree lapse bundle for FW " + fwVersion + "...", "#93c5fd", false);
           await getScript("./src/psfree-lapse/bundle.js");
           if (typeof doJailBreak === "function") {
-            doJailBreak();
+            await doJailBreak();
+            setJailbrokenState();
           }
         } catch (err) {
           autoRetry(err && err.message ? err.message : "Exploit error");
@@ -378,7 +460,7 @@
 
       document.addEventListener("DOMContentLoaded", function () {
         setTimeout(function () {
-          if (cacheReady) {
+          if (!cacheDownloading) {
             runInlineExploit();
           }
         }, 400);
