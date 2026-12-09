@@ -20,16 +20,15 @@
       color: #ffffff;
     }
 
-    #bgDiv {
+    #bgImg {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: center center;
       z-index: 0;
-      background-position: center center;
-      background-size: auto 100%;
-      background-repeat: no-repeat;
       background-color: #060a1f;
     }
 
@@ -146,7 +145,7 @@
   </style>
 </head>
 <body>
-  <div id="bgDiv"></div>
+  <img id="bgImg" src="" alt="" />
   <div class="bg-overlay"></div>
 
   <main class="main-wrap">
@@ -198,9 +197,9 @@
         bgIdx = Math.floor(Date.now() / 1000) % bgFiles.length;
       }
 
-      const bgDiv = document.getElementById("bgDiv");
-      if (bgDiv) {
-        bgDiv.style.backgroundImage = 'url("' + bgFiles[bgIdx] + '")';
+      const bgImg = document.getElementById("bgImg");
+      if (bgImg) {
+        bgImg.src = bgFiles[bgIdx];
       }
 
       const ua = navigator.userAgent || "";
