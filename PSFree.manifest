@@ -1,9 +1,11 @@
 CACHE MANIFEST
-# VERSION 2026-12-09-v4
+# VERSION 2026-12-09-OFFLINE-FIX-2
 
 CACHE:
 ./
 index.html
+exploit.html
+dashboard.html
 assets/bg.jpg
 assets/bg1.jpg
 assets/bg2.jpg
@@ -12,7 +14,13 @@ assets/bg4.jpg
 assets/bg5.jpg
 includes/js/utilities.js
 includes/payloads/GoldHEN/goldhen_v2.4b18.10.bin
+includes/payloads/GoldHEN/goldhen_v2.4b18.9.bin
+includes/payloads/GoldHEN/goldhen_v2.4b18.8.bin
+includes/payloads/GoldHEN/goldhen_v2.4b18.7.bin
+includes/payloads/GoldHEN/goldhen_v2.4b18.6.bin
+includes/payloads/GoldHEN/goldhen_v2.4b18.5.bin
 src/psfree-lapse/bundle.js
+src/psfree-lapse/alert.mjs
 
 NETWORK:
 *
