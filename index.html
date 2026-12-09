@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOKER MUJI | PS4 Auto Host</title>
+  <title>JOKER MUJI</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,8 +15,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #090d24;
-      font-family: Tahoma, "Vazirmatn", Arial, sans-serif;
+      background-color: #080c24;
+      font-family: Tahoma, Arial, sans-serif;
       color: #ffffff;
     }
 
@@ -27,92 +27,49 @@
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
-      background-color: #090d24;
     }
 
     .bg-overlay {
       position: fixed;
       inset: 0;
       z-index: 1;
-      background:
-        linear-gradient(90deg, rgba(8, 13, 38, 0.35) 0%, rgba(16, 12, 48, 0.55) 55%, rgba(8, 12, 34, 0.75) 100%),
-        radial-gradient(circle at 25% 50%, rgba(28, 72, 210, 0.18), rgba(5, 8, 22, 0.65));
+      background: rgba(8, 12, 34, 0.28);
       pointer-events: none;
-    }
-
-    .top-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-    }
-
-    .brand-top {
-      font-weight: 700;
-      color: #e9eeff;
-    }
-
-    .status-top {
-      color: #a7c4ff;
-      direction: ltr;
     }
 
     .main-wrap {
       position: relative;
       z-index: 2;
       width: 100%;
-      height: calc(100% - 96px);
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: 10px 36px;
+      padding: 20px 36px;
     }
 
     .glass-panel {
-      width: min(460px, 92vw);
-      background: rgba(16, 22, 48, 0.46);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(185, 210, 255, 0.32);
+      width: min(440px, 90vw);
+      background: rgba(16, 22, 48, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 220, 255, 0.35);
       border-radius: 16px;
       padding: 18px 20px;
-      box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-
-    .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
     .panel-title {
       font-size: 16px;
       font-weight: 700;
-      color: #ffffff;
-    }
-
-    .panel-badge {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #dce7ff;
+      margin-bottom: 12px;
+      text-align: right;
     }
 
     .rainbow-bar {
       width: 100%;
       height: 16px;
       border-radius: 999px;
-      margin-bottom: 14px;
       background: linear-gradient(
         90deg,
         #ff3b30 0%,
@@ -123,45 +80,7 @@
         #007aff 90%,
         #af52de 100%
       );
-      box-shadow: 0 0 14px rgba(120, 170, 255, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .info-box {
-      background: rgba(8, 12, 28, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.8;
-      color: #e6eeff;
-    }
-
-    .auto-line {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #b7d0ff;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .bottom-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 24px;
-      font-size: 12px;
-      background: rgba(6, 9, 22, 0.58);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      color: #dce6ff;
-    }
-
-    .slide-indicator {
-      direction: ltr;
-      font-size: 11.5px;
-      color: #9ec0ff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
   </style>
 </head>
@@ -169,31 +88,12 @@
   <div class="bg-layer" id="bgLayer"></div>
   <div class="bg-overlay"></div>
 
-  <header class="top-bar">
-    <div class="brand-top">JOKER MUJI | AUTO EXPLOIT HOST</div>
-    <div class="status-top" id="fwDetect">FW: DETECTING...</div>
-  </header>
-
   <main class="main-wrap">
-    <section class="glass-panel" aria-label="اجرای خودکار اکسپلویت">
-      <div class="panel-header">
-        <div class="panel-title">Joker Muji — اجرای خودکار</div>
-        <div class="panel-badge">AUTO LOOP</div>
-      </div>
-
+    <section class="glass-panel">
+      <div class="panel-title">Joker Muji</div>
       <div class="rainbow-bar"></div>
-
-      <div class="info-box">
-        <div id="autoStatus">در حال اجرای خودکار اکسپلویت... لطفاً صبر کنید.</div>
-        <div class="auto-line" id="retryInfo">TARGET: exploit.html | AUTO-RETRY: ENABLED</div>
-      </div>
     </section>
   </main>
-
-  <footer class="bottom-bar">
-    <div>اجرای خودکار فعال — در صورت خطا یا توقف، تلاش مجدد انجام می‌شود</div>
-    <div class="slide-indicator" id="slideIndicator">BG: assets/bg.jpg (1/6)</div>
-  </footer>
 
   <script>
     (function () {
@@ -206,81 +106,33 @@
         "assets/bg5.jpg"
       ];
 
-      const bgStorageKey = "joker_ps4_bg_index";
-      let nextIndex = 0;
+      const key = "joker_ps4_bg_seq";
+      let idx = 0;
 
       try {
-        const saved = localStorage.getItem(bgStorageKey);
+        const saved = localStorage.getItem(key);
         if (saved !== null) {
-          const prevIndex = parseInt(saved, 10);
-          if (!Number.isNaN(prevIndex)) {
-            nextIndex = (prevIndex + 1) % bgFiles.length;
+          const parsed = parseInt(saved, 10);
+          if (!Number.isNaN(parsed)) {
+            idx = (parsed + 1) % bgFiles.length;
           }
         }
-        localStorage.setItem(bgStorageKey, String(nextIndex));
+        localStorage.setItem(key, String(idx));
       } catch (e) {
-        nextIndex = 0;
+        idx = 0;
       }
 
       const bgLayer = document.getElementById("bgLayer");
-      const indicator = document.getElementById("slideIndicator");
-      const chosenBg = bgFiles[nextIndex];
-
       if (bgLayer) {
-        bgLayer.style.backgroundImage = `url('${chosenBg}')`;
-      }
-      if (indicator) {
-        indicator.textContent = `BG: ${chosenBg} (${nextIndex + 1}/${bgFiles.length})`;
+        bgLayer.style.backgroundImage = 'url("' + bgFiles[idx] + '")';
       }
 
-      const ua = navigator.userAgent || "";
-      const fwMatch = ua.match(/PlayStation 4\/([0-9.]+)/i);
-      const fwEl = document.getElementById("fwDetect");
-      if (fwEl) {
-        fwEl.textContent = fwMatch ? `PS4 FW: ${fwMatch[1]}` : "BROWSER READY";
+      if (!window.__jokerRedirected) {
+        window.__jokerRedirected = true;
+        setTimeout(function () {
+          window.location.href = "exploit.html";
+        }, 1200);
       }
-
-      const targetUrl = "exploit.html";
-      const retryKey = "joker_ps4_retry_count";
-      const statusEl = document.getElementById("autoStatus");
-      const retryEl = document.getElementById("retryInfo");
-
-      let attempt = 1;
-      try {
-        const prevRetry = parseInt(sessionStorage.getItem(retryKey) || "0", 10);
-        attempt = Number.isNaN(prevRetry) ? 1 : prevRetry + 1;
-        sessionStorage.setItem(retryKey, String(attempt));
-      } catch (e) {
-        attempt = 1;
-      }
-
-      function launchExploit() {
-        if (statusEl) {
-          statusEl.textContent = `در حال انتقال خودکار به مرحله اکسپلویت (تلاش ${attempt})...`;
-        }
-        if (retryEl) {
-          retryEl.textContent = `ATTEMPT #${attempt} -> ${targetUrl}`;
-        }
-        window.location.replace(targetUrl);
-      }
-
-      window.addEventListener("error", function () {
-        setTimeout(launchExploit, 2000);
-      });
-
-      window.addEventListener("unhandledrejection", function () {
-        setTimeout(launchExploit, 2000);
-      });
-
-      // انتقال خودکار اولیه پس از کوتاه‌مدت برای نمایش کادر و پس‌زمینه
-      setTimeout(launchExploit, 1500);
-
-      // اگر به هر دلیل در همین صفحه ماند یا برگشت، پس از چند ثانیه دوباره تلاش کند
-      setTimeout(function () {
-        if (window.location.pathname.indexOf("exploit.html") === -1) {
-          launchExploit();
-        }
-      }, 6000);
     })();
   </script>
 </body>
