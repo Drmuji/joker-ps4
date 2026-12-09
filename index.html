@@ -97,6 +97,7 @@
       }
 
       .console-box {
+        position: relative;
         width: 100%;
         height: 185px;
         overflow-y: auto;
@@ -110,6 +111,20 @@
         color: #e2e8f0;
         white-space: pre-wrap;
         word-break: break-word;
+      }
+
+      .persian-status {
+        margin: 8px auto 10px auto;
+        padding: 6px 14px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        text-align: center;
+        font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #f8fafc;
+        direction: rtl;
       }
 
       .footer {
@@ -136,7 +151,9 @@
 
         <div class="rainbow-bar"></div>
 
-        <div id="console" class="console-box"></div>
+        <div id="console" class="console-box">
+          <div id="persian-status" class="persian-status">جوکر جیلبریک نکرده</div>
+        </div>
 
         <div class="footer">
           <span id="cache-status">Initializing...</span>
@@ -163,6 +180,7 @@
         }
 
         const consoleEl = document.getElementById("console");
+        const persianStatusEl = document.getElementById("persian-status");
         const fwBadge = document.getElementById("fw-badge");
         const cacheStatus = document.getElementById("cache-status");
 
@@ -170,6 +188,23 @@
         const defaultPayload = "./includes/payloads/GoldHEN/goldhen_v2.4b18.10.bin";
         let retried = false;
         let started = false;
+
+        function setPersianStatus(mode) {
+          if (!persianStatusEl) return;
+          if (mode === "doing") {
+            persianStatusEl.textContent = "جوکر درحال جیلبریک";
+            persianStatusEl.style.color = "#38bdf8";
+            persianStatusEl.style.borderColor = "rgba(56, 189, 248, 0.55)";
+          } else if (mode === "done") {
+            persianStatusEl.textContent = "جوکر جیلبریک کرد";
+            persianStatusEl.style.color = "#2ee59d";
+            persianStatusEl.style.borderColor = "rgba(46, 229, 157, 0.55)";
+          } else {
+            persianStatusEl.textContent = "جوکر جیلبریک نکرده";
+            persianStatusEl.style.color = "#f8fafc";
+            persianStatusEl.style.borderColor = "rgba(148, 163, 184, 0.25)";
+          }
+        }
 
         try {
           localStorage.removeItem(jbDoneKey);
@@ -185,6 +220,7 @@
           try {
             sessionStorage.setItem(jbDoneKey, "yes");
           } catch (e) {}
+          setPersianStatus("done");
         }
 
         function checkAlreadyJailbroken() {
@@ -194,6 +230,14 @@
             return false;
           }
         }
+
+        const origJailbreakSuccess = window.jailbreakSuccess;
+        window.jailbreakSuccess = function (fwValue) {
+          setJailbrokenState();
+          if (typeof origJailbreakSuccess === "function") {
+            return origJailbreakSuccess(fwValue);
+          }
+        };
 
         function appendLog(message, color, trackSuccess = true) {
           if (!consoleEl) return;
@@ -207,7 +251,7 @@
           if (
             trackSuccess &&
             (lower.includes("already jailbroken") ||
-              lower.includes("kernel exploit succeeded") ||
+              lower.includes("homebrew enabler loaded") ||
               lower.includes("goldhen loaded"))
           ) {
             setJailbrokenState();
@@ -235,14 +279,23 @@
           payload: defaultPayload
         };
 
+        if (checkAlreadyJailbroken()) {
+          setPersianStatus("done");
+        } else {
+          setPersianStatus("not_done");
+        }
+
         async function runInlineExploit() {
           if (started) return;
           started = true;
 
           if (checkAlreadyJailbroken()) {
+            setPersianStatus("done");
             appendLog("Already jailbroken — no need to re-jailbreak.", "#2ee59d", false);
             return;
           }
+
+          setPersianStatus("doing");
 
           if (typeof updateJbStats === "function") {
             updateJbStats(1, 0);
@@ -258,6 +311,9 @@
               appendLog("Exploit bundle loaded. Waiting for execution...", "#facc15", false);
             }
           } catch (err) {
+            if (!checkAlreadyJailbroken()) {
+              setPersianStatus("not_done");
+            }
             appendLog("Error: " + (err && err.message ? err.message : err), "#f87171", false);
             if (!retried) {
               retried = true;
@@ -269,6 +325,13 @@
         }
 
         function handleCacheAndStart() {
+          if (checkAlreadyJailbroken()) {
+            setPersianStatus("done");
+            if (cacheStatus) cacheStatus.textContent = "Jailbreak active";
+            appendLog("Already jailbroken — no need to re-jailbreak.", "#2ee59d", false);
+            return;
+          }
+
           const appCache = window.applicationCache;
           if (!appCache) {
             if (cacheStatus) cacheStatus.textContent = "Direct mode";
